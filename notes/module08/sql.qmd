@@ -1,6 +1,7 @@
 ---
 title: "Introdution to SQL"
 eval: false
+engine: julia
 ---
 
 
@@ -15,7 +16,8 @@ The Python [nycflights13](https://pypi.org/project/nycflights13/) data package p
 
 ![](assets/relational-nycflights.png){fig-align="center" width="80%"}
 
-A version of the data has been posted on Canvas.
+- A version of the data has been posted on Canvas.
+- An SQL database for [U.S. Bureau of Transportation Statistics Airline On-Time Performance](https://transborder.bts.gov/programs/international/transborder/TBDR_BC/TBDR_BC_Index.html) data is available here: [https://github.com/beanumber/airlines](https://github.com/beanumber/airlines).
 
 ## What is SQL?
 
@@ -97,7 +99,7 @@ CREATE TABLE planes AS FROM read_csv('planes.csv')
 ```
 
 
-## `SELECT` statement
+## `SELECT` clause
 
 ```
 SELECT columns or computations
@@ -140,7 +142,55 @@ SELECT origin, dest, arr_delay, dep_delay
   WHERE arr_delay > 120 AND dep_delay <= 0;
 ```
 
-The following is an example that performs computations:
+
+## `WHERE` clause
+
+```
+WHERE condition(s)
+```
+
+Used to filter data and applies *before* an aggregation.
+
+- Supports comparison operators, arithmetic expressions, logical operations, and `NULL` values.
+- Multiple conditions can be specified using `AND` and `OR` for conjunctions.
+- Check for equality with `=` operator; other comparison operators match their usual semantics.
+- You can work with numeric formats directly: `arr_delay > 120` and `arr_delay > 120.0` both work.
+- Comparisons involving strings require quotes; e.g. `origin = 'LGA'`.
+
+```{sql}
+SELECT *
+  FROM flights
+  WHERE dest = LAX
+  LIMIT 5;
+```
+
+```{sql}
+SELECT *
+  FROM flights
+  WHERE carrier = UA AND month >= 10
+  LIMIT 5;
+```
+
+```{sql}
+SELECT *
+  FROM flights
+  WHERE dep_delay IS NULL OR arr_delay IS NULL;
+```
+
+```{sql}
+SELECT *
+  FROM flights
+  WHERE dep_delay IS NOT NULL AND arr_delay IS NOT NULL;
+```
+
+## `GROUP BY` clause
+
+```
+GROUP BY identifier(s)
+```
+
+Intended for aggregation operations.
+The following is an example that performs a few basic computations:
 
 ```{sql}
 SELECT distance, air_time, distance/air_time AS speed 
@@ -160,8 +210,7 @@ SELECT dest, AVG(arr_delay) AS mean_arr_delay
   HAVING mean_arr_delay > 60;
 ```
 
-
-## `JOIN` statement
+## `JOIN` clause
 
 ```
 SELECT * FROM x INNER JOIN y USING (z)
@@ -190,89 +239,54 @@ SELECT year, month, day, carrier, flight, origin, dest
     AND airports.tz <= -8;
 ```
 
+## Example: Combining `flights` and `weather`
 
-## `SELECT` statement
+Our goal is to derive a table to help correlate daily weather patterns with flight delays.
+To accomplish this, we:
 
-```
-SELECT * 
-  FROM flights;
-```
+1. Obtain a daily summary of the hourly `weather` data. We will just use the maximum precipitation (`precip`).
+2. Save the weather summary as a new `daily` table.
+3. Merge `flights` and `daily`.
 
-``` 
-SELECT origin, dest
-  FROM flights
-  LIMIT 5;
-```
-
-```
-SELECT * 
-  FROM flights 
-  ORDER BY arr_delay DESC 
-  LIMIT 10;
+```{sql}
+SELECT origin, month, day, MAX(precip) as precip
+  FROM weather
+  GROUP BY origin, month, day
 ```
 
-## `WHERE` statement
+This creates a small table in which `precip` is summarized over a 24-hour window for each day in the data. We don't include year since the data are all from 2013.
 
+The query above merely retrieves the table.
+We need to save it as a separate object in our database
+Composing a `CREATE TABLE` statement with the `SELECT` statement accomplishes this:
+
+```{sql}
+CREATE TABLE daily AS
+  SELECT origin, month, day, MAX(precip) as precip
+    FROM weather
+    GROUP BY origin, month, day
 ```
+
+Both tables have similar names so the merge operation can be done with a `LEFT JOIN`:
+
+```{sql}
 SELECT *
   FROM flights
-  WHERE dest = LAX
-  LIMIT 5;
+  LEFT OUTER JOIN daily
+  USING (origin)
 ```
 
-```
-SELECT *
-  FROM flights
-  WHERE carrier = UA AND month >= 10
-  LIMIT 5;
-```
+- The `LEFT JOIN`, as written, keeps rows from the `flights` table.
+    + If weather information is missing for a particular flight, then the new attributes are populated with `NULL` values.
+- An `INNER JOIN` may silently drop flights without any matching weather data.
+    + This may be what we want in the end, but it is good practice to check the dropped values first.
 
-```
-SELECT *
-  FROM flights
-  WHERE dep_delay IS NULL OR arr_delay IS NULL;
-```
+The result can be exported as follows:
 
-```
-SELECT *
-  FROM flights
-  WHERE dep_delay IS NOT NULL AND arr_delay IS NOT NULL;
-```
-
-
-## `GROUPBY` statement
-
-```
-SELECT count(*)
-  FROM flights
-  GROUP BY dest
-```
-
-```
-SELECT dest, AVG(arr_delay)
-  FROM flights
-  GROUP BY dest
-```
-
-## `JOIN` statement
-
-```
-SELECT * FROM x INNER JOIN y USING (z)
-SELECT * FROM x LEFT OUTER JOIN y USING (z)
-SELECT * FROM x RIGHT OUTER JOIN y USING (z)
-SELECT * FROM x FULL OUTER JOIN y USING (z)
-```
-
-```
-SELECT *
-  FROM flights 
-  INNER JOIN airlines
-  USING carrier 
-```
-
-```
-SELECT *
-  FROM flights
-  LEFT OUTER JOIN airports
-  ON flights.origin = airports.faa;
+```{sql}
+COPY (
+  SELECT *
+    FROM flights LEFT OUTER JOIN daily
+    USING (origin)
+) TO 'output.csv' (HEADER, DELIMITER ',')
 ```
