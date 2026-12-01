@@ -100,13 +100,11 @@ website:
             href: notes/module07/problems.qmd
       - section: Module 8 (Data Technologies)
         contents:
+          - text: Databases, SQL, and DuckDB
+            href: notes/module08/sql.qmd
           - text: Plaintext and Binary Formats
-          - text: Databases and SQL
-          - text: DuckDB
-          - text: Tabular Data
           - text: DataFrames.jl
           - text: Online Algorithms
-            href: notes/module08/online.qmd
       - text: "---"
       - section: "Labs"
         contents:

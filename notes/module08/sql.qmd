@@ -1,0 +1,278 @@
+---
+title: "Introdution to SQL"
+eval: false
+---
+
+
+## Goals
+
+1. Introduce SQL and the relational model for databases.
+2. Explore DuckDB as a particular dialect for working with databases.
+
+## The `nycflights13` datasets
+
+The Python [nycflights13](https://pypi.org/project/nycflights13/) data package provides the same data as the R [nycflights13](https://cran.r-project.org/web/packages/nycflights13/index.html) package.
+
+![](assets/relational-nycflights.png){fig-align="center" width="80%"}
+
+A version of the data has been posted on Canvas.
+
+## What is SQL?
+
+- SQL (short for Structured Query Language) is a language for managing databases with structured data.
+- It is a kind of *database management system*. Its purpose is to facilitate the storage, movement, manipulation, and updating of data.
+- There are many kinds of database management systems: in-memory, cloud-based, archival (warehouses), and so on.
+
+In the schema above, there are several **tables** (`airports`, `flights`, and `airlines` for example) which are related to each other,
+but whose records do not quite fit together in a single object.
+For example, the `airports` table relates to the `flights` table in terms of the origin and destination fields, but the former contains additional pieces of information such as geographical coordinates. While longitude and latitude define an an origin and destination it is the airport itself that is relevant to flight information.
+
+The *relational* aspect is due to the theoretical foundations of SQL and other database query languages: It uses **relational algebra** to define various operations on **relations**, which in turn are defined in terms of **tuples** and **attributes**.
+
+![](assets/Relational_database_terms.png){fig-align="center" width=400}
+
+Formally:
+
+- An **attribute** $r_{j}$ is a *named* paired to a *data type*; it is a **column** in a table.
+- A **tuple** is a **set** of attributes $R = (r_{1}, r_{2}, \ldots, r_{p})$; it is a **row** in a table.
+- A **relation** is a set of tuples $(R_{1}, R_{2}, \ldots, R_{n})$; it **is** a table.
+
+Here **set** is a mathematical set. Crucially, this means the names of each attribute must be unique.
+The purpose of strict, mathematical rigor in these definitions is to design a system that approximates [**first-order logic**](https://en.wikipedia.org/wiki/First-order_logic).
+A language based on such a model can be analyzed and understood.
+
+[Edgar F. Codd](https://en.wikipedia.org/wiki/Edgar_F._Codd) famously formalized the concept of a relational database while working at IBM in the 1970s.
+
+**If you want to master SQL, you must master [relational algebra](https://en.wikipedia.org/wiki/Relational_algebra)**.
+
+### Syntax
+
+See Wikiepedia for a complete [syntax](https://en.wikipedia.org/wiki/SQL_syntax) of SQL.
+
+- **Queries** are the main element of SQL. These are statements that retrieve data from a database, which may contain many related tables.
+- As with Python, the language allows one to write **statements** to effect changes *on the data* (as in a query) or *on the schema* (the structure of the database).
+- There are standardized **clauses** to perform specific actions. A given clause involve **expressions** that compute values or derive a table.
+- **Predicates** control which data are included or excluded as part of an expression or clause.
+- There are no variables as in Python. Instead, there are **identifiers** that refer to objects in a database.
+
+## What is DuckDB?
+
+- SQL itself is just a standard. There are many *implementations* of the SQL standard that we can think of as dialects; e.g. SQLite, MySQL, PostgresSQL, Microsoft Azure SQL Database, and so on.
+- Most implementations are incomplete in the sense they do not implement the full SQL specification. This is mostly fine because different implementations are structured around specific workflows and computational models.
+- Most SQL dialects have focused on *online transaction processing*, where the primary concern is the response to and processing of requests to a database in real-time.
+- **DuckDB** is an open-source implementation of SQL that focuses on **online analytical processing**. Think data-wrangling similar to Pandas but on a much larger scale.
+- The class container has `duckdb` installed for you. This is a CLI for working with SQL as defined by DuckDB.
+
+## Building a database
+
+
+Add `nycflights13` tables to our sqlite database.
+
+```{python}
+DROP TABLE IF EXISTS flights
+CREATE TABLE flights AS FROM read_csv('flights.csv')
+```
+
+The `DROP TABLE` statement is used to drop an existing table in a database. Note that `flights` is a Python variable here.
+
+```{python}
+DROP TABLE IF EXISTS weather
+CREATE TABLE weather AS FROM read_csv('weather.csv')
+```
+
+```{python}
+DROP TABLE IF EXISTS airlines
+CREATE TABLE airlines AS FROM read_csv('airlines.csv')
+
+```
+
+```{python}
+DROP TABLE IF EXISTS airports
+CREATE TABLE airports AS FROM read_csv('airports.csv')
+```
+
+```{python}
+DROP TABLE IF EXISTS planes
+CREATE TABLE planes AS FROM read_csv('planes.csv')
+```
+
+
+## `SELECT` statement
+
+```
+SELECT columns or computations
+  FROM table
+  WHERE condition
+  GROUP BY columns
+  HAVING condition
+  ORDER BY column [ASC | DESC]
+  LIMIT offset, count;
+```
+
+```{sql}
+# All columns from table `flights`
+SELECT * FROM flights
+```
+
+```{sql}
+# First five records from table `flights` 
+SELECT * FROM flights LIMIT 5
+```
+
+```{sql}
+# All columns from table `flights` by ascending value of `arr_delay`
+SELECT * FROM flights ORDER BY arr_delay;
+```
+
+```{sql}
+# by descending value of `arr_delay`
+SELECT * FROM flights ORDER BY arr_delay DESC;
+```
+
+```{sql}
+# worst arrival delayed 10 flights
+SELECT * FROM flights ORDER BY arr_delay DESC LIMIT 10
+```
+
+```{sql}
+SELECT origin, dest, arr_delay, dep_delay
+  FROM flights
+  WHERE arr_delay > 120 AND dep_delay <= 0;
+```
+
+The following is an example that performs computations:
+
+```{sql}
+SELECT distance, air_time, distance/air_time AS speed 
+  FROM flights
+  ORDER BY speed DESC LIMIT 10;
+```
+
+- Aggregation of records with `GROUP BY` 
+- Pre-aggregation selection with `WHERE`
+- Post-aggregation selection with `HAVING`
+
+```{sql}
+SELECT dest, AVG(arr_delay) AS mean_arr_delay 
+  FROM flights
+  WHERE arr_delay > 0
+  GROUP BY dest
+  HAVING mean_arr_delay > 60;
+```
+
+
+## `JOIN` statement
+
+```
+SELECT * FROM x INNER JOIN y USING (z)
+SELECT * FROM x LEFT OUTER JOIN y USING (z)
+SELECT * FROM x RIGHT OUTER JOIN y USING (z)
+SELECT * FROM x FULL OUTER JOIN y USING (z)
+```
+
+The `USING (z)` clause can be replaced by
+
+- The `ON x.z == y.z` clause, which allow different key column names, and records (from right table) will be filtered before joining
+- The `WHERE x.z == y.z` clause, where records will be filtered after join has taken place.
+
+```{sql}
+SELECT year, month, day, carrier, flight
+  FROM flights INNER JOIN airlines
+  USING(carrier);
+```
+
+```{sql}
+SELECT year, month, day, carrier, flight, origin, dest
+  FROM flights
+  INNER JOIN airports
+    ON flights.dest == airports.faa 
+  WHERE flights.origin == "JFK"
+    AND airports.tz <= -8;
+```
+
+
+## `SELECT` statement
+
+```
+SELECT * 
+  FROM flights;
+```
+
+``` 
+SELECT origin, dest
+  FROM flights
+  LIMIT 5;
+```
+
+```
+SELECT * 
+  FROM flights 
+  ORDER BY arr_delay DESC 
+  LIMIT 10;
+```
+
+## `WHERE` statement
+
+```
+SELECT *
+  FROM flights
+  WHERE dest = LAX
+  LIMIT 5;
+```
+
+```
+SELECT *
+  FROM flights
+  WHERE carrier = UA AND month >= 10
+  LIMIT 5;
+```
+
+```
+SELECT *
+  FROM flights
+  WHERE dep_delay IS NULL OR arr_delay IS NULL;
+```
+
+```
+SELECT *
+  FROM flights
+  WHERE dep_delay IS NOT NULL AND arr_delay IS NOT NULL;
+```
+
+
+## `GROUPBY` statement
+
+```
+SELECT count(*)
+  FROM flights
+  GROUP BY dest
+```
+
+```
+SELECT dest, AVG(arr_delay)
+  FROM flights
+  GROUP BY dest
+```
+
+## `JOIN` statement
+
+```
+SELECT * FROM x INNER JOIN y USING (z)
+SELECT * FROM x LEFT OUTER JOIN y USING (z)
+SELECT * FROM x RIGHT OUTER JOIN y USING (z)
+SELECT * FROM x FULL OUTER JOIN y USING (z)
+```
+
+```
+SELECT *
+  FROM flights 
+  INNER JOIN airlines
+  USING carrier 
+```
+
+```
+SELECT *
+  FROM flights
+  LEFT OUTER JOIN airports
+  ON flights.origin = airports.faa;
+```
