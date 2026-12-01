@@ -265,6 +265,7 @@ CREATE TABLE daily AS
   SELECT origin, month, day, MAX(precip) as precip
     FROM weather
     GROUP BY origin, month, day
+    ORDER BY month, day
 ```
 
 Both tables have similar names so the merge operation can be done with a `LEFT JOIN`:
@@ -273,7 +274,7 @@ Both tables have similar names so the merge operation can be done with a `LEFT J
 SELECT *
   FROM flights
   LEFT OUTER JOIN daily
-  USING (origin)
+  USING (origin, month, day)
 ```
 
 - The `LEFT JOIN`, as written, keeps rows from the `flights` table.
