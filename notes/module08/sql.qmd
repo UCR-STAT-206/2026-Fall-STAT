@@ -68,30 +68,30 @@ See Wikiepedia for a complete [syntax](https://en.wikipedia.org/wiki/SQL_syntax)
 
 Add `nycflights13` tables to our sqlite database.
 
-```{python}
+```{sql}
 DROP TABLE IF EXISTS flights
 CREATE TABLE flights AS FROM read_csv('flights.csv')
 ```
 
 The `DROP TABLE` statement is used to drop an existing table in a database. Note that `flights` is a Python variable here.
 
-```{python}
+```{sql}
 DROP TABLE IF EXISTS weather
 CREATE TABLE weather AS FROM read_csv('weather.csv')
 ```
 
-```{python}
+```{sql}
 DROP TABLE IF EXISTS airlines
 CREATE TABLE airlines AS FROM read_csv('airlines.csv')
 
 ```
 
-```{python}
+```{sql}
 DROP TABLE IF EXISTS airports
 CREATE TABLE airports AS FROM read_csv('airports.csv')
 ```
 
-```{python}
+```{sql}
 DROP TABLE IF EXISTS planes
 CREATE TABLE planes AS FROM read_csv('planes.csv')
 ```
