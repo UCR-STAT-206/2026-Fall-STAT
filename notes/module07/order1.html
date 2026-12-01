@@ -467,26 +467,20 @@ window.Quarto = {
       </div>
       <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/module08/sql.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Databases, SQL, and DuckDB</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
  <span class="menu-text">Plaintext and Binary Formats</span>
-  </li>
-          <li class="sidebar-item">
- <span class="menu-text">Databases and SQL</span>
-  </li>
-          <li class="sidebar-item">
- <span class="menu-text">DuckDB</span>
-  </li>
-          <li class="sidebar-item">
- <span class="menu-text">Tabular Data</span>
   </li>
           <li class="sidebar-item">
  <span class="menu-text">DataFrames.jl</span>
   </li>
           <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../notes/module08/online.qmd" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Online Algorithms</span></a>
-  </div>
-</li>
+ <span class="menu-text">Online Algorithms</span>
+  </li>
       </ul>
   </li>
         <li class="px-0"><hr class="sidebar-divider hi "></li>
@@ -1099,13 +1093,13 @@ f(\boldsymbol{x}) = \frac{1}{n} \sum_{i=1}^{n} f_{i}(\boldsymbol{x}).
 <div id="42" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource julia number-lines code-with-copy"><code class="sourceCode julia"><span id="cb26-1"><a href="#cb26-1" aria-label="1"></a><span class="fu">linreg_loss</span>([<span class="fl">0.0</span>, <span class="fl">0.0</span>], y, X) <span class="co"># make sure it works!</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="1">
-<pre><code>4.803145528357556</code></pre>
+<pre><code>4.866601880335888</code></pre>
 </div>
 </div>
 <div id="44" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource julia number-lines code-with-copy"><code class="sourceCode julia"><span id="cb28-1"><a href="#cb28-1" aria-label="1"></a><span class="fu">linreg_loss</span>([<span class="fl">0.5</span>, <span class="op">-</span><span class="fl">3.0</span>], y, X)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="1">
-<pre><code>0.25185197425681943</code></pre>
+<pre><code>0.2525168949012839</code></pre>
 </div>
 </div>
 <p>For compatibility with ForwardDiff, we just use an anonymous function</p>
@@ -1113,8 +1107,8 @@ f(\boldsymbol{x}) = \frac{1}{n} \sum_{i=1}^{n} f_{i}(\boldsymbol{x}).
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource julia number-lines code-with-copy"><code class="sourceCode julia"><span id="cb30-1"><a href="#cb30-1" aria-label="1"></a>ForwardDiff.<span class="fu">gradient</span>(b <span class="op">-&gt;</span> <span class="fu">linreg_loss</span>(b, y, X), <span class="fu">zeros</span>(<span class="fl">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="1">
 <pre><code>2-element Vector{Float64}:
- -0.4930135227988434
-  2.968326100974742</code></pre>
+ -0.45860787603827696
+  2.9945593375140045</code></pre>
 </div>
 </div>
 </section>
@@ -1136,29 +1130,29 @@ f(\boldsymbol{x}) = \frac{1}{n} \sum_{i=1}^{n} f_{i}(\boldsymbol{x}).
 <span id="cb34-3"><a href="#cb34-3" aria-label="3"></a><span class="fu">display</span>(Xb)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <pre><code>10-element Vector{Float64}:
- -4.9904216208902215
- -0.1168104718768393
-  2.1336855929781686
- -1.9051335427490348
-  2.7739924768173765
-  1.7174961457227158
-  2.440440438988234
-  3.979109249989747
- -0.3126173087521258
-  0.8840446822917203</code></pre>
+  3.0288973495046365
+  1.3621087658030875
+ -0.8598993593413964
+  3.145371578689644
+ -2.535342664765491
+  6.406775546215329
+ -2.1380172456766573
+ -1.0827589914817377
+  2.643580022521134
+  3.503191583573577</code></pre>
 </div>
 <div class="cell-output cell-output-display">
 <pre><code>10×2 Matrix{Float64}:
- 1.0   1.93993
- 1.0   0.188127
- 1.0  -0.393173
- 1.0   0.366322
- 1.0  -0.814319
- 1.0  -0.134079
- 1.0  -0.535527
- 1.0  -1.47558
- 1.0   0.195676
- 1.0  -0.290351</code></pre>
+ 1.0  -0.827351
+ 1.0  -0.370654
+ 1.0   0.347299
+ 1.0  -0.809071
+ 1.0   1.03869
+ 1.0  -1.76306
+ 1.0   0.601773
+ 1.0   0.324706
+ 1.0  -0.551092
+ 1.0  -1.05169</code></pre>
 </div>
 </div>
 <p>Other possible schemes:</p>
@@ -1180,7 +1174,7 @@ f(\boldsymbol{x}) = \frac{1}{n} \sum_{i=1}^{n} f_{i}(\boldsymbol{x}).
 <div id="54" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode numberSource julia number-lines code-with-copy"><code class="sourceCode julia"><span id="cb39-1"><a href="#cb39-1" aria-label="1"></a><span class="fu">linreg_loss</span>(<span class="fu">zeros</span>(<span class="fl">2</span>), <span class="fu">mybatchfun</span>(y, X, <span class="fl">10</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="1">
-<pre><code>3.0391718274985826</code></pre>
+<pre><code>3.8687537193598116</code></pre>
 </div>
 </div>
 <p>Need compatibility with <code>ForwardDiff.gradient()</code>, too:</p>
@@ -1189,8 +1183,8 @@ f(\boldsymbol{x}) = \frac{1}{n} \sum_{i=1}^{n} f_{i}(\boldsymbol{x}).
 <span id="cb41-2"><a href="#cb41-2" aria-label="2"></a>ForwardDiff.<span class="fu">gradient</span>(b <span class="op">-&gt;</span> <span class="fu">linreg_loss</span>(b, abatch), <span class="fu">zeros</span>(<span class="fl">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="1">
 <pre><code>2-element Vector{Float64}:
- 1.0401127211350623
- 2.414080691501283</code></pre>
+ -0.5759576845751425
+  4.3847987707434415</code></pre>
 </div>
 </div>
 </section>
@@ -1213,12 +1207,12 @@ f(\boldsymbol{x}) = \frac{1}{n} \sum_{i=1}^{n} f_{i}(\boldsymbol{x}).
 <span id="cb43-14"><a href="#cb43-14" aria-label="14"></a><span class="st">"""</span>)</span>
 <span id="cb43-15"><a href="#cb43-15" aria-label="15"></a><span class="fu">plot!</span>(fig, <span class="fu">range</span>(<span class="op">-</span><span class="fl">4</span>, <span class="fl">4</span>), x <span class="op">-&gt;</span> β[<span class="fl">1</span>] <span class="op">+</span> x<span class="op">*</span>β[<span class="fl">2</span>], color <span class="op">=</span> <span class="op">:</span>black, label <span class="op">=</span> <span class="st">"GD"</span>, lw <span class="op">=</span> <span class="fl">3</span>, ls <span class="op">=</span> <span class="op">:</span>dash);</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>  0.614081 seconds (1.49 M allocations: 75.962 MiB, 99.86% compilation time)
+<pre><code>  0.533831 seconds (1.49 M allocations: 76.722 MiB, 99.86% compilation time)
 Gradient Descent
-  - Iterations: 3
-  - Estimate: [0.5041930720028353, -2.982933414384487]
-  - Loss: 0.2516979112690119
-  - Gradient Norm: 7.528908199328486e-7
+  - Iterations: 4
+  - Estimate: [0.5019736448020593, -3.004778299765927]
+  - Loss: 0.252503677879668
+  - Gradient Norm: 1.3971731099896879e-7
 </code></pre>
 </div>
 </div>
@@ -1241,12 +1235,12 @@ Gradient Descent
 <span id="cb45-16"><a href="#cb45-16" aria-label="16"></a><span class="st">"""</span>)</span>
 <span id="cb45-17"><a href="#cb45-17" aria-label="17"></a><span class="fu">plot!</span>(fig, <span class="fu">range</span>(<span class="op">-</span><span class="fl">4</span>, <span class="fl">4</span>), x <span class="op">-&gt;</span> β[<span class="fl">1</span>] <span class="op">+</span> x<span class="op">*</span>β[<span class="fl">2</span>], color <span class="op">=</span> <span class="op">:</span>red, label <span class="op">=</span> <span class="st">"SGD"</span>, lw <span class="op">=</span> <span class="fl">3</span>, ls <span class="op">=</span> <span class="op">:</span>dot);</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>  0.957425 seconds (2.31 M allocations: 127.817 MiB, 30.73% gc time, 99.41% compilation time)
+<pre><code>  0.592374 seconds (2.25 M allocations: 112.798 MiB, 4.58% gc time, 99.79% compilation time)
 Stochastic Gradient Descent
-  - Iterations: 4072
-  - Estimate: [0.5024231176630555, -2.983886073985889]
-  - Loss: 0.22988933448826693
-  - Gradient Norm: 0.0007782921667981652
+  - Iterations: 724
+  - Estimate: [0.5028102749304404, -3.005045464083832]
+  - Loss: 0.18813347284033616
+  - Gradient Norm: 0.000870986598184733
 </code></pre>
 </div>
 </div>
@@ -1255,13 +1249,13 @@ Stochastic Gradient Descent
 <div id="64" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode numberSource julia number-lines code-with-copy"><code class="sourceCode julia"><span id="cb47-1"><a href="#cb47-1" aria-label="1"></a><span class="fu">linreg_loss</span>(β, y, X) <span class="co"># full data</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="1">
-<pre><code>0.2516999358754606</code></pre>
+<pre><code>0.2525040602142395</code></pre>
 </div>
 </div>
 <div id="66" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode numberSource julia number-lines code-with-copy"><code class="sourceCode julia"><span id="cb49-1"><a href="#cb49-1" aria-label="1"></a>ForwardDiff.<span class="fu">gradient</span>(b <span class="op">-&gt;</span> <span class="fu">linreg_loss</span>(b, y, X), β) <span class="op">|&gt;</span> norm</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="1">
-<pre><code>0.0020144483395853436</code></pre>
+<pre><code>0.0008708142696105964</code></pre>
 </div>
 </div>
 <ul>
