@@ -103,8 +103,10 @@ website:
           - text: Databases, SQL, and DuckDB
             href: notes/module08/sql.qmd
           - text: Plaintext and Binary Formats
+            href: notes/module08/files.qmd
           - text: DataFrames.jl
           - text: Online Algorithms
+            href: notes/module08/online.qmd
       - text: "---"
       - section: "Labs"
         contents:

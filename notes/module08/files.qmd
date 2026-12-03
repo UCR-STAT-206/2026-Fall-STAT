@@ -1,0 +1,148 @@
+---
+title: "Plaintext and Binary Formats"
+---
+
+```{julia}
+import Pkg; Pkg.activate(".")
+Pkg.status()
+```
+
+```{julia}
+using DataFrames, Tables
+```
+
+## Delimited Files
+
+- Delimited files are fairly straightforward to work with because we can read the contents directly.
+- However, any errors in formatting may cause software to return the wrong information, or fail to run altogether.
+- Tools like DelimitedFiles.jl are low-level: You're meant to take responsibility for how you parse a file. This particular package is designed for "nice" and "clean" data.
+- Tools like CSV.jl are higher-level abstractions: They offer many sane defaults and, usually, some low-level control.
+
+```{julia}
+using CSV # or DelimitedFiles
+```
+
+The following examples are specific to CSV.jl, but the following notions are common across tabular data packages:
+
+- streams: files, pipes, sockets, and other input/output (IO) objects that contain data.
+- buffers: abstractions like `IOBuffer` which treat byte data (`Vector{UInt8}`) as a stream.
+- data sources: streams or table-like objects that are accepted as data (by the package).
+- data sinks: objects in the language that can represent tabular data.
+- iterators: abstractions for manipulating data sources without loading it directly into memory.
+- lazy access/evaluation: loading data into memory only when requested.
+
+### Sources
+
+You can read data from a `String` if you wrap it in a buffer.
+Julia provides a `IOBuffer` type.
+
+```{julia}
+data = IOBuffer("id,name,active\n1,Ada,true\n2,Grace,false\n")
+CSV.File(data)
+```
+
+```{julia}
+data = IOBuffer("id,name,active\n1,Ada,true\n2,Grace,false\n")
+CSV.read(data, DataFrame)
+```
+
+### Sinks
+
+The caller must specify *where* to store the data.
+In Julia's I/O ecosystem, tabular data sources must implement the [Tables.jl interface](https://tables.juliadata.org/stable/implementing-the-interface/).
+This allows the source to work with *any* package using that interface.
+
+Using a `DataFrame` sink:
+
+```{julia}
+demo_options = (;
+  select = ["origin", "dest", "month", "day", "arr_delay", "dep_delay"],
+  limit = 10,
+)
+
+CSV.read("assets/flights.csv", DataFrame; demo_options...)
+```
+
+Using a `NamedTuple` sink:
+
+```{julia}
+CSV.read("assets/flights.csv", NamedTuple; demo_options...)
+```
+
+Organize the table along columns:
+
+```{julia}
+CSV.read("assets/flights.csv", Tables.columntable; demo_options...)
+```
+
+Organize the table along rows:
+
+```{julia}
+CSV.read("assets/flights.csv", Tables.rowtable; demo_options...)
+```
+
+### Iterators and Lazy Access
+
+Laziness is a virtue in programming.
+The following command creates an index around the data but does not parse it until a specific value is request.
+
+```{julia}
+lazyfile = CSV.lazy("assets/weather.csv")
+```
+
+Access the 10,000th value in the `temp` column:
+
+```{julia}
+lazyfile[:temp][10_000]
+```
+
+Alternatively, you might need to process a file by *rows* or *chunks* (batches):
+
+```{julia}
+println("FAA\tTEMP")
+for row in CSV.Rows("assets/weather.csv", limit = 10)
+  println(row.origin, "\t", row.temp)
+end
+```
+
+The `Chunks` interface restricts data by its size in memory.
+
+```{julia}
+chunks = CSV.Chunks("assets/weather.csv", chunkbytes = 10 ^ 6) # ≈ 1 MB chunks
+println("Number of chunks: ", length(chunks))
+for chunk in chunks
+  chunk |> DataFrame |> describe |> display
+end
+```
+
+## Portable Binary Formats
+
+Two popular binary formats are [Arrow](https://en.wikipedia.org/wiki/Apache_Arrow) and [Parquet](https://en.wikipedia.org/wiki/Apache_Parquet).
+These optimize reading, writing, and access for specific hardware.
+There are interfaces to these packages in Julia.
+
+## Serialization
+
+**Serialization** is the notion of saving an object or objects to disk.
+Julia has a built-in Serialization package with `serialize()` and `deserialize()` functions.
+Its [documentation](https://docs.julialang.org/en/v1/stdlib/Serialization/) suggests adopting a `.jls` file extension.
+The usual use case for serialization is saving outputs from long computations so they can be re-used in a future session.
+
+A higher-order abstraction is the JLD2 format.
+It supports serialization of Julia objects and is compatible with the [HDF5 format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format).
+
+```{julia}
+using JLD2
+```
+
+```{julia}
+# Some sample data
+model = (name = "Transformer", layers = 12, params = 300_000_000)
+scores = [0.91, 0.87, 0.93]
+
+# Save to a file
+@save "model_state.jld2" model scores
+
+# Load back later
+@load "model_state.jld2" model scores
+```
