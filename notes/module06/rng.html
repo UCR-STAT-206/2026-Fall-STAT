@@ -473,14 +473,20 @@ window.Quarto = {
   </div>
 </li>
           <li class="sidebar-item">
- <span class="menu-text">Plaintext and Binary Formats</span>
-  </li>
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/module08/files.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Plaintext and Binary Formats</span></a>
+  </div>
+</li>
           <li class="sidebar-item">
  <span class="menu-text">DataFrames.jl</span>
   </li>
           <li class="sidebar-item">
- <span class="menu-text">Online Algorithms</span>
-  </li>
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/module08/online.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Online Algorithms</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="px-0"><hr class="sidebar-divider hi "></li>
@@ -710,7 +716,7 @@ window.Quarto = {
 <div id="4" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource julia number-lines code-with-copy"><code class="sourceCode julia"><span id="cb2-1"><a href="#cb2-1" aria-label="1"></a>myrng <span class="op">=</span> <span class="fu">Xoshiro</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="1">
-<pre><code>Xoshiro(0x07c64122d6b4f860, 0xb35b1398b5ae99ab, 0x35868ff5d7a170b9, 0x6ecad823e3e7f0f0, 0x350434b5693f8f8e)</code></pre>
+<pre><code>Xoshiro(0x4babf94a4839d98b, 0x4b7a1e61587a14f7, 0x87d0313ac055c50b, 0x439dc3605807ec14, 0xae7ba2367b8c6633)</code></pre>
 </div>
 </div>
 <p>Different PRNGs will use different abstractions to represent state. The state of this particular PRNG appears to be based on a few different variables:</p>
@@ -724,29 +730,29 @@ window.Quarto = {
 <div id="8" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource julia number-lines code-with-copy"><code class="sourceCode julia"><span id="cb5-1"><a href="#cb5-1" aria-label="1"></a><span class="fu">rand</span>(myrng)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="1">
-<pre><code>0.6685113663542674</code></pre>
+<pre><code>0.6288467750637262</code></pre>
 </div>
 </div>
 <div id="10" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource julia number-lines code-with-copy"><code class="sourceCode julia"><span id="cb7-1"><a href="#cb7-1" aria-label="1"></a><span class="fu">rand</span>(myrng, <span class="dt">Int</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="1">
-<pre><code>14853403561775806</code></pre>
+<pre><code>-617531445727636054</code></pre>
 </div>
 </div>
 <div id="12" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource julia number-lines code-with-copy"><code class="sourceCode julia"><span id="cb9-1"><a href="#cb9-1" aria-label="1"></a><span class="fu">rand</span>(myrng, <span class="fl">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="1">
 <pre><code>10-element Vector{Float64}:
- 0.20635241137906768
- 0.225448313772608
- 0.14647099856834278
- 0.9607865452118602
- 0.9156718309353234
- 0.5458946685416892
- 0.3507323442117506
- 0.17846317810661905
- 0.8402496295709787
- 0.9477145608325963</code></pre>
+ 0.5496028343055219
+ 0.8607678319387154
+ 0.8881359115543962
+ 0.5506274142848757
+ 0.9044099208381076
+ 0.12096853579812283
+ 0.11432506938623255
+ 0.7777653355001821
+ 0.5670302218612429
+ 0.5126873989928885</code></pre>
 </div>
 </div>
 </section>
@@ -761,48 +767,48 @@ window.Quarto = {
 <span id="cb11-5"><a href="#cb11-5" aria-label="5"></a>idx</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="1">
 <pre><code>10-element Vector{Int64}:
-  4
-  1
-  3
   5
-  7
-  8
-  6
   9
+  2
+  3
  10
-  2</code></pre>
+  8
+  7
+  4
+  6
+  1</code></pre>
 </div>
 </div>
 <div id="16" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource julia number-lines code-with-copy"><code class="sourceCode julia"><span id="cb13-1"><a href="#cb13-1" aria-label="1"></a>x[idx]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="1">
 <pre><code>10-element Vector{Int64}:
-  4
-  1
-  3
   5
-  7
-  8
-  6
   9
+  2
+  3
  10
-  2</code></pre>
+  8
+  7
+  4
+  6
+  1</code></pre>
 </div>
 </div>
 <div id="18" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource julia number-lines code-with-copy"><code class="sourceCode julia"><span id="cb15-1"><a href="#cb15-1" aria-label="1"></a>y[idx]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="1">
 <pre><code>10-element Vector{Int64}:
- 104
- 101
- 103
  105
- 107
- 108
- 106
  109
+ 102
+ 103
  110
- 102</code></pre>
+ 108
+ 107
+ 104
+ 106
+ 101</code></pre>
 </div>
 </div>
 <p>Alternatively, <code>shuffle()</code> and <code>shuffle!()</code> can be used if there is only one array and we don’t need to track how the shuffle happens.</p>
@@ -810,32 +816,32 @@ window.Quarto = {
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource julia number-lines code-with-copy"><code class="sourceCode julia"><span id="cb17-1"><a href="#cb17-1" aria-label="1"></a><span class="fu">shuffle</span>(x)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="1">
 <pre><code>10-element Vector{Int64}:
-  4
-  1
-  5
   3
-  2
-  6
-  8
  10
+  9
+  8
+  6
+  4
+  5
   7
-  9</code></pre>
+  2
+  1</code></pre>
 </div>
 </div>
 <div id="22" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource julia number-lines code-with-copy"><code class="sourceCode julia"><span id="cb19-1"><a href="#cb19-1" aria-label="1"></a><span class="fu">shuffle!</span>(y)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="1">
 <pre><code>10-element Vector{Int64}:
- 102
- 107
- 106
- 101
- 110
- 104
- 109
  108
+ 106
+ 105
+ 104
+ 110
+ 107
  103
- 105</code></pre>
+ 101
+ 109
+ 102</code></pre>
 </div>
 </div>
 </section>

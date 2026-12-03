@@ -470,14 +470,20 @@ window.Quarto = {
   </div>
 </li>
           <li class="sidebar-item">
- <span class="menu-text">Plaintext and Binary Formats</span>
-  </li>
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/module08/files.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Plaintext and Binary Formats</span></a>
+  </div>
+</li>
           <li class="sidebar-item">
  <span class="menu-text">DataFrames.jl</span>
   </li>
           <li class="sidebar-item">
- <span class="menu-text">Online Algorithms</span>
-  </li>
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/module08/online.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Online Algorithms</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="px-0"><hr class="sidebar-divider hi "></li>
@@ -1152,46 +1158,46 @@ Body<span class="ansi-cyan-fg">::Float64</span>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource julia number-lines code-with-copy"><code class="sourceCode julia"><span id="cb23-1"><a href="#cb23-1" aria-label="1"></a>A <span class="op">=</span> <span class="fu">rand</span>(<span class="fl">3</span>, <span class="fl">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="1">
 <pre><code>3×3 Matrix{Float64}:
- 0.893191  0.946933  0.0952013
- 0.603591  0.901993  0.398487
- 0.968114  0.340929  0.253194</code></pre>
+ 0.632476  0.529425  0.993385
+ 0.655975  0.3562    0.690492
+ 0.264268  0.970446  0.326715</code></pre>
 </div>
 </div>
 <div id="34" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource julia number-lines code-with-copy"><code class="sourceCode julia"><span id="cb25-1"><a href="#cb25-1" aria-label="1"></a>vs <span class="op">=</span> [<span class="fu">rand</span>(<span class="fl">3</span>) for _ <span class="kw">in</span> <span class="fl">1</span><span class="op">:</span><span class="fl">100</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="1">
 <pre><code>100-element Vector{Vector{Float64}}:
- [0.5422301085712649, 0.9627780388336282, 0.4128130975642226]
- [0.03756409610739564, 0.8501518289724339, 0.5367389973704313]
- [0.5836413238416236, 0.04324622175179027, 0.06094569890926027]
- [0.20967090541426514, 0.24128266219456007, 0.45326051276799195]
- [0.06754871221291825, 0.16054828787213937, 0.33782084596242545]
- [0.9304907304583625, 0.6752479794352123, 0.7522782669981142]
- [0.003733730668525226, 0.8656689394545126, 0.10500143775171145]
- [0.7554364311700476, 0.6039141768047345, 0.20973835286557863]
- [0.33592083705917497, 0.7248358384112881, 0.6555477059464071]
- [0.09228911416140884, 0.37220481797203164, 0.7469700109714152]
+ [0.04776189197608549, 0.09299103899545946, 0.7290864923632667]
+ [0.21401774228785275, 0.23986848655711923, 0.4133691731399297]
+ [0.1267116326479224, 0.14486073816938472, 0.9667852455295424]
+ [0.611230706625228, 0.28778769059234155, 0.5746218219486251]
+ [0.9628817331447478, 0.0346486769703126, 0.5152401166383599]
+ [0.7945239194135593, 0.7466150589713719, 0.2250964389079163]
+ [0.07919299827752391, 0.516518267442278, 0.6349979761827598]
+ [0.31847161029903626, 0.6777393061382835, 0.8132571619996024]
+ [0.6984558055152187, 0.24699699785343854, 0.4865763190874959]
+ [0.30758697106998734, 0.7707140000711139, 0.3866502095054256]
  ⋮
- [0.17056189973628244, 0.5608706635116909, 0.1164065927359288]
- [0.5651187588092975, 0.41229506396650417, 0.37705204810895354]
- [0.4571283671854848, 0.4211864869754237, 0.6155078968466093]
- [0.0938136436546112, 0.5835775891183401, 0.00950911352649464]
- [0.07977503025748534, 0.9981627436990804, 0.7786680022521173]
- [0.5175621252685477, 0.47216162197010003, 0.7067380020597124]
- [0.5625308708943215, 0.040639048332600014, 0.7804171311457191]
- [0.027164804599736136, 0.7769512834360536, 0.5701994438539576]
- [0.06736807109447318, 0.5391185239204153, 0.21333681569161667]</code></pre>
+ [0.1616141827130665, 0.45276142254710494, 0.3912445053609821]
+ [0.19082601689763934, 0.26021674422779006, 0.9140328376003665]
+ [0.47092333650450857, 0.8228817537114553, 0.4449179563520145]
+ [0.9819264420915568, 0.7523370895766089, 0.978298110183803]
+ [0.00890684772802075, 0.8854823941970201, 0.3706081031644145]
+ [0.5413427938394075, 0.5149162257325858, 0.3251550131220088]
+ [0.7681176398960301, 0.8489622370049162, 0.9974076239339129]
+ [0.5590894917066309, 0.3656915455626367, 0.4680809408627591]
+ [0.5605152226179265, 0.7359392954957863, 0.40063341191555235]</code></pre>
 </div>
 </div>
 <div id="36" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource julia number-lines code-with-copy"><code class="sourceCode julia"><span id="cb27-1"><a href="#cb27-1" aria-label="1"></a><span class="pp">@time</span> <span class="fu">inner_sum</span>(A, vs)</span>
 <span id="cb27-2"><a href="#cb27-2" aria-label="2"></a><span class="pp">@time</span> <span class="fu">inner_sum</span>(A, vs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>  0.056369 seconds (224.08 k allocations: 11.006 MiB, 99.91% compilation time)
-  0.000016 seconds (201 allocations: 7.828 KiB)</code></pre>
+<pre><code>  0.064561 seconds (224.08 k allocations: 11.007 MiB, 99.92% compilation time)
+  0.000014 seconds (201 allocations: 7.828 KiB)</code></pre>
 </div>
 <div class="cell-output cell-output-display" data-execution_count="1">
-<pre><code>151.66967273186808</code></pre>
+<pre><code>145.85607908900352</code></pre>
 </div>
 </div>
 <p>Now let’s implement a specialized version for <code>OneHotVector</code>:</p>
@@ -1215,26 +1221,26 @@ Body<span class="ansi-cyan-fg">::Float64</span>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode numberSource julia number-lines code-with-copy"><code class="sourceCode julia"><span id="cb32-1"><a href="#cb32-1" aria-label="1"></a>vs <span class="op">=</span> [<span class="fu">OneHotVector</span>(<span class="fl">3</span>, <span class="fu">rand</span>(<span class="fl">1</span><span class="op">:</span><span class="fl">3</span>)) for _ <span class="kw">in</span> <span class="fl">1</span><span class="op">:</span><span class="fl">100</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="1">
 <pre><code>100-element Vector{OneHotVector}:
- [1, 0, 0]
+ [0, 1, 0]
  [0, 0, 1]
- [0, 1, 0]
- [0, 1, 0]
  [0, 0, 1]
  [1, 0, 0]
  [0, 0, 1]
  [1, 0, 0]
- [0, 1, 0]
- [0, 1, 0]
+ [0, 0, 1]
+ [0, 0, 1]
+ [0, 0, 1]
+ [0, 0, 1]
  ⋮
- [0, 1, 0]
  [0, 0, 1]
  [0, 1, 0]
  [1, 0, 0]
- [1, 0, 0]
+ [0, 0, 1]
+ [0, 0, 1]
+ [0, 0, 1]
  [0, 1, 0]
- [0, 1, 0]
- [1, 0, 0]
- [1, 0, 0]</code></pre>
+ [0, 0, 1]
+ [0, 0, 1]</code></pre>
 </div>
 </div>
 <p>The following is using our generic code.</p>
@@ -1242,11 +1248,11 @@ Body<span class="ansi-cyan-fg">::Float64</span>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode numberSource julia number-lines code-with-copy"><code class="sourceCode julia"><span id="cb34-1"><a href="#cb34-1" aria-label="1"></a><span class="pp">@time</span> <span class="fu">inner_sum</span>(A, vs)</span>
 <span id="cb34-2"><a href="#cb34-2" aria-label="2"></a><span class="pp">@time</span> <span class="fu">inner_sum</span>(A, vs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>  0.079862 seconds (311.33 k allocations: 15.422 MiB, 99.96% compilation time)
-  0.000009 seconds (201 allocations: 7.828 KiB)</code></pre>
+<pre><code>  0.097670 seconds (311.33 k allocations: 15.422 MiB, 99.98% compilation time)
+  0.000008 seconds (201 allocations: 7.828 KiB)</code></pre>
 </div>
 <div class="cell-output cell-output-display" data-execution_count="1">
-<pre><code>66.58724796189924</code></pre>
+<pre><code>39.70073084256659</code></pre>
 </div>
 </div>
 <p>We can improve performance by writing a custom matrix-vector multiplication algorithm specialized to <code>OneHotVector</code>:</p>
@@ -1260,11 +1266,11 @@ Body<span class="ansi-cyan-fg">::Float64</span>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode numberSource julia number-lines code-with-copy"><code class="sourceCode julia"><span id="cb39-1"><a href="#cb39-1" aria-label="1"></a><span class="pp">@time</span> <span class="fu">inner_sum</span>(A, vs)</span>
 <span id="cb39-2"><a href="#cb39-2" aria-label="2"></a><span class="pp">@time</span> <span class="fu">inner_sum</span>(A, vs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>  0.037224 seconds (60.58 k allocations: 2.993 MiB, 99.93% compilation time: 100% of which was recompilation)
-  0.000009 seconds (101 allocations: 4.703 KiB)</code></pre>
+<pre><code>  0.043588 seconds (60.58 k allocations: 2.993 MiB, 99.97% compilation time: 100% of which was recompilation)
+  0.000007 seconds (101 allocations: 4.703 KiB)</code></pre>
 </div>
 <div class="cell-output cell-output-display" data-execution_count="1">
-<pre><code>66.58724796189924</code></pre>
+<pre><code>39.70073084256659</code></pre>
 </div>
 </div>
 <p>Even better: specialize the <code>inner()</code> function:</p>
@@ -1278,11 +1284,11 @@ Body<span class="ansi-cyan-fg">::Float64</span>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode numberSource julia number-lines code-with-copy"><code class="sourceCode julia"><span id="cb44-1"><a href="#cb44-1" aria-label="1"></a><span class="pp">@time</span> <span class="fu">inner_sum</span>(A, vs)</span>
 <span id="cb44-2"><a href="#cb44-2" aria-label="2"></a><span class="pp">@time</span> <span class="fu">inner_sum</span>(A, vs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>  0.012177 seconds (9.52 k allocations: 471.078 KiB, 99.70% compilation time: 100% of which was recompilation)
-  0.000006 seconds (1 allocation: 16 bytes)</code></pre>
+<pre><code>  0.011464 seconds (9.52 k allocations: 471.078 KiB, 99.91% compilation time: 100% of which was recompilation)
+  0.000003 seconds (1 allocation: 16 bytes)</code></pre>
 </div>
 <div class="cell-output cell-output-display" data-execution_count="1">
-<pre><code>66.58724796189924</code></pre>
+<pre><code>39.70073084256659</code></pre>
 </div>
 </div>
 </section>
